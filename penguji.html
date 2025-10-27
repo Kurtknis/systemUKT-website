@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Penilaian Penguji UKT Taekwondo - Taekwondo Bulungan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #10b981;
+    }
+
+    .login-header p {
+      color: #9ca3af;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .navbar {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-brand {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #10b981;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-badge {
+      background: rgba(16, 185, 129, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #10b981;
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .header {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      color: #9ca3af;
+      font-size: 1.1em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #10b981;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #9ca3af;
+      font-size: 0.9em;
+    }
+
+    .search-filter {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .search-filter-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    .search-filter input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1em;
+    }
+
+    .search-filter input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .search-filter select {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1em;
+    }
+
+    .search-filter select:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .search-filter select option {
+      background: #2d2d2d;
+      color: #fff;
+    }
+
+    .participant-card {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .participant-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .participant-info h3 {
+      color: #fff;
+      font-size: 1.4em;
+      margin-bottom: 8px;
+    }
+
+    .participant-info p {
+      color: #9ca3af;
+      font-size: 0.95em;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .badge-kelompok {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid #60a5fa;
+    }
+
+    .badge-sabuk {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+
+    .badge-hadir {
+      background: rgba(16, 185, 129, 0.3);
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+
+    .badge-tidak-hadir {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+
+    .badge-lulus {
+      background: rgba(16, 185, 129, 0.3);
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+
+    .badge-tidak-lulus {
+      background: rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+
+    .score-form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .score-group label {
+      display: block;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    .score-group input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.1em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .score-group input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .score-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      -webkit-appearance: none;
+      margin: 10px 0;
+    }
+
+    .score-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    .score-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    .score-display {
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      color: #10b981;
+      margin: 10px 0;
+      padding: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 10px;
+      border: 2px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .score-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-size: 0.8em;
+      color: #9ca3af;
+    }
+
+    .score-spinner {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 20px auto;
+      cursor: pointer;
+    }
+
+    .spinner-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #10b981 0%, #10b981 var(--percentage, 0%), rgba(255, 255, 255, 0.1) var(--percentage, 0%), rgba(255, 255, 255, 0.1) 100%);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .spinner-circle:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .spinner-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(45, 45, 45, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #10b981;
+      border: 2px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .spinner-handle {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 20px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .score-input-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      min-width: 300px;
+    }
+
+    .modal-content h3 {
+      color: #10b981;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .btn-modal {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-confirm {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-cancel {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+
+    .btn-modal:hover {
+      transform: translateY(-2px);
+    }
+
+    .pass-fail-buttons {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+      justify-content: center;
+    }
+
+    .btn-pass {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 2px solid #10b981;
+      padding: 15px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-pass:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-pass.active {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-fail {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 2px solid #ef4444;
+      padding: 15px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-fail:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-fail.active {
+      background: #ef4444;
+      color: white;
+    }
+
+    .absent-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid #ef4444;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .absent-message .icon {
+      font-size: 4em;
+      color: #ef4444;
+      margin-bottom: 15px;
+    }
+
+    .absent-message h3 {
+      color: #ef4444;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .absent-message p {
+      color: #9ca3af;
+      font-size: 1.1em;
+    }
+
+    .locked-overlay {
+      position: relative;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .locked-overlay::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      z-index: 10;
+    }
+
+    .score-preview {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .preview-item {
+      text-align: center;
+    }
+
+    .preview-label {
+      color: #9ca3af;
+      font-size: 0.85em;
+      margin-bottom: 5px;
+    }
+
+    .preview-value {
+      color: #fff;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .preview-final {
+      background: rgba(16, 185, 129, 0.1);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #10b981;
+    }
+
+    .preview-final .preview-value {
+      color: #10b981;
+    }
+
+    .catatan-penguji {
+      margin-bottom: 20px;
+    }
+
+    .catatan-penguji label {
+      display: block;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .catatan-penguji textarea {
+      width: 100%;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .catatan-penguji textarea:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-export {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 2px solid #10b981;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-export:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .search-filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-form {
+        grid-template-columns: 1fr;
+      }
+      .score-preview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mainApp" class="container">
+    <nav class="navbar">
+      <div class="nav-brand">📝 Sistem Penilaian Penguji UKT Taekwondo</div>
+      <div class="nav-user">
+        <span class="user-badge">Penguji</span>
+        <button class="btn-logout" onclick="goHome()">🏠 Kembali ke Home</button>
+      </div>
+    </nav>
+
+    <div class="header">
+      <h1>Sistem Penilaian UKT Taekwondo</h1>
+      <div class="subtitle">Taekwondo Bulungan - Kelompok K-1 (Kuning Polos)</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Peserta</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✓</div>
+        <div class="stat-value" id="statHadir">0</div>
+        <div class="stat-label">Hadir</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" id="statLulus">0</div>
+        <div class="stat-label">Lulus</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-value" id="statRataRata">0</div>
+        <div class="stat-label">Rata-rata</div>
+      </div>
+    </div>
+
+    <div class="search-filter">
+      <div class="search-filter-grid">
+        <input type="text" id="searchInput" placeholder="🔍 Cari nama atau nomor ujian...">
+        <select id="groupFilter">
+          <option value="">Semua Kelompok</option>
+          <option value="K-1">K-1 (Kuning Polos)</option>
+          <option value="K-2">K-2 (Kuning Strip Kuning)</option>
+          <option value="K-3">K-3 (Hijau Polos)</option>
+          <option value="K-4">K-4 (Hijau Strip Hijau)</option>
+          <option value="K-5">K-5 (Biru Polos)</option>
+        </select>
+        <button class="btn-export" onclick="exportData()">📥 Export Excel</button>
+      </div>
+    </div>
+
+    <div id="participantsList"></div>
+  </div>
+
+  <script src="database.js"></script>
+  <script>
+    let participants = [];
+
+    function goHome() {
+      window.location.href = 'Main.html';
+    }
+
+    function loadParticipants() {
+      participants = loadParticipantsFromStorage();
+    }
+
+    function saveParticipants() {
+      saveParticipantsToStorage(participants);
+    }
+
+    // Setup real-time sync
+    window.uktDatabase.addListener((data) => {
+      participants = data;
+      renderParticipants();
+      updateStats();
+    });
+
+    let currentModalData = { index: -1, field: '', value: 0 };
+
+    function openScoreModal(index, field) {
+      currentModalData = {
+        index: index,
+        field: field,
+        value: participants[index][field] || 0
+      };
+      
+      const modal = document.createElement('div');
+      modal.className = 'score-input-modal';
+      modal.innerHTML = `
+        <div class="modal-content">
+          <h3>Input Nilai ${field.toUpperCase()}</h3>
+          <input type="number" class="modal-input" id="modalScoreInput" min="0" max="100" value="${currentModalData.value}" placeholder="Masukkan nilai (0-100)">
+          <div class="modal-buttons">
+            <button class="btn-modal btn-confirm" onclick="confirmScore()">✅ Konfirmasi</button>
+            <button class="btn-modal btn-cancel" onclick="closeScoreModal()">❌ Batal</button>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+      
+      // Focus pada input
+      setTimeout(() => {
+        document.getElementById('modalScoreInput').focus();
+        document.getElementById('modalScoreInput').select();
+      }, 100);
+      
+      // Enter key untuk konfirmasi
+      document.getElementById('modalScoreInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          confirmScore();
+        }
+      });
+    }
+
+    function confirmScore() {
+      const value = parseInt(document.getElementById('modalScoreInput').value);
+      if (value >= 0 && value <= 100) {
+        participants[currentModalData.index][currentModalData.field] = value;
+        saveParticipants();
+        renderParticipants();
+        updateStats();
+        closeScoreModal();
+        showNotification('Nilai ' + currentModalData.field + ' berhasil diperbarui!');
+      } else {
+        alert('Nilai harus antara 0-100!');
+      }
+    }
+
+    function closeScoreModal() {
+      const modal = document.querySelector('.score-input-modal');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    function setPassStatus(index, isPass) {
+      const participant = participants[index];
+      const gibon = participant.gibon || 0;
+      const poomsae = participant.poomsae || 0;
+      const fisik = participant.fisik || 0;
+      
+      if (isPass) {
+        // Set nilai minimum untuk lulus (60 rata-rata)
+        const targetScore = 60;
+        const currentAvg = (gibon + poomsae + fisik) / 3;
+        
+        if (currentAvg < targetScore) {
+          // Adjust nilai agar rata-rata menjadi 60
+          const adjustment = targetScore - currentAvg;
+          participant.gibon = Math.min(100, gibon + adjustment);
+          participant.poomsae = Math.min(100, poomsae + adjustment);
+          participant.fisik = Math.min(100, fisik + adjustment);
+        }
+      } else {
+        // Set nilai di bawah 60 untuk tidak lulus
+        const targetScore = 50; // Rata-rata 50
+        participant.gibon = Math.min(targetScore, gibon);
+        participant.poomsae = Math.min(targetScore, poomsae);
+        participant.fisik = Math.min(targetScore, fisik);
+      }
+      
+      saveParticipants();
+      renderParticipants();
+      updateStats();
+      showNotification('Status kelulusan ' + participant.nama + ' berhasil diperbarui!');
+    }
+
+    function updateCatatanPenguji(index, value) {
+      participants[index].catatanPenguji = value;
+      saveParticipants();
+    }
+
+    function saveScore(index) {
+      showNotification('Nilai untuk ' + participants[index].nama + ' berhasil disimpan!');
+    }
+
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    function updateStats() {
+      const hadir = participants.filter(p => p.hadir === true).length;
+      const lulus = participants.filter(p => {
+        const score = calculateFinalScore(p.gibon, p.poomsae, p.fisik);
+        return score && parseFloat(score) >= 60;
+      }).length;
+
+      const scores = participants
+        .map(p => calculateFinalScore(p.gibon, p.poomsae, p.fisik))
+        .filter(s => s !== null);
+      const rataRata = scores.length > 0 
+        ? (scores.reduce((a, b) => parseFloat(a) + parseFloat(b), 0) / scores.length).toFixed(2)
+        : 0;
+
+      document.getElementById('statTotal').textContent = participants.length;
+      document.getElementById('statHadir').textContent = hadir;
+      document.getElementById('statLulus').textContent = lulus;
+      document.getElementById('statRataRata').textContent = rataRata;
+    }
+
+    function renderParticipants() {
+      const container = document.getElementById('participantsList');
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const groupFilter = document.getElementById('groupFilter').value;
+      
+      container.innerHTML = '';
+      
+      participants.forEach((p, index) => {
+        // Filter berdasarkan pencarian
+        if (searchTerm && !p.nama.toLowerCase().includes(searchTerm) && !p.no.includes(searchTerm)) {
+          return;
+        }
+        
+        // Filter berdasarkan kelompok
+        if (groupFilter && p.kelompok !== groupFilter) {
+          return;
+        }
+
+        const finalScore = calculateFinalScore(p.gibon, p.poomsae, p.fisik);
+        const hadirClass = p.hadir === true ? 'badge-hadir' : p.hadir === false ? 'badge-tidak-hadir' : '';
+        const hadirText = p.hadir === true ? '✓ Hadir' : p.hadir === false ? '✗ Tidak Hadir' : 'Belum Absen';
+        
+        const lulusClass = finalScore && parseFloat(finalScore) >= 60 ? 'badge-lulus' : finalScore ? 'badge-tidak-lulus' : '';
+        const lulusText = finalScore && parseFloat(finalScore) >= 60 ? '✓ Lulus' : finalScore ? '✗ Tidak Lulus' : 'Belum Dinilai';
+
+        const card = document.createElement('div');
+        card.className = 'participant-card';
+        
+        let cardHTML = '<div class="card-header"><div class="participant-info">';
+        cardHTML += '<h3>' + p.nama + '</h3>';
+        cardHTML += '<p><strong>No. Ujian:</strong> ' + p.no + ' | <strong>Unit:</strong> ' + p.unit + '</p>';
+        cardHTML += '</div><div class="badges">';
+        cardHTML += '<span class="badge badge-kelompok">' + p.kelompok + '</span>';
+        cardHTML += '<span class="badge badge-sabuk">🥋 ' + p.sabuk + '</span>';
+        cardHTML += '<span class="badge ' + hadirClass + '">' + hadirText + '</span>';
+        if (lulusClass) {
+          cardHTML += '<span class="badge ' + lulusClass + '">' + lulusText + '</span>';
+        }
+        cardHTML += '</div></div>';
+
+        // Cek apakah peserta tidak hadir
+        if (p.hadir === false) {
+          cardHTML += '<div class="absent-message">';
+          cardHTML += '<div class="icon">🔒</div>';
+          cardHTML += '<h3>Peserta Tidak Hadir</h3>';
+          cardHTML += '<p>Peserta ini tidak dapat dinilai karena tidak hadir pada ujian.</p>';
+          cardHTML += '<p><strong>Catatan:</strong> ' + (p.catatanAbsensi || 'Tidak ada catatan') + '</p>';
+          cardHTML += '</div>';
+        } else {
+          // Form penilaian dengan spinner
+        cardHTML += '<div class="score-form">';
+        cardHTML += '<div class="score-group">';
+        cardHTML += '<label>🥋 Gibon</label>';
+        cardHTML += '<div class="score-spinner" onclick="openScoreModal(' + index + ', \'gibon\')">';
+        cardHTML += '<div class="spinner-circle" style="--percentage: ' + ((p.gibon || 0) * 3.6) + 'deg">';
+        cardHTML += '<div class="spinner-handle"></div>';
+        cardHTML += '</div>';
+        cardHTML += '<div class="spinner-center">' + (p.gibon || 0) + '</div>';
+        cardHTML += '</div>';
+        cardHTML += '</div>';
+        cardHTML += '<div class="score-group">';
+        cardHTML += '<label>🎯 Poomsae</label>';
+        cardHTML += '<div class="score-spinner" onclick="openScoreModal(' + index + ', \'poomsae\')">';
+        cardHTML += '<div class="spinner-circle" style="--percentage: ' + ((p.poomsae || 0) * 3.6) + 'deg">';
+        cardHTML += '<div class="spinner-handle"></div>';
+        cardHTML += '</div>';
+        cardHTML += '<div class="spinner-center">' + (p.poomsae || 0) + '</div>';
+        cardHTML += '</div>';
+        cardHTML += '</div>';
+        cardHTML += '<div class="score-group">';
+        cardHTML += '<label>💪 Fisik</label>';
+        cardHTML += '<div class="score-spinner" onclick="openScoreModal(' + index + ', \'fisik\')">';
+        cardHTML += '<div class="spinner-circle" style="--percentage: ' + ((p.fisik || 0) * 3.6) + 'deg">';
+        cardHTML += '<div class="spinner-handle"></div>';
+        cardHTML += '</div>';
+        cardHTML += '<div class="spinner-center">' + (p.fisik || 0) + '</div>';
+        cardHTML += '</div>';
+        cardHTML += '</div>';
+        cardHTML += '</div>';
+
+        // Tombol Lulus/Tidak Lulus
+        const finalScore = calculateFinalScore(p.gibon, p.poomsae, p.fisik);
+        const isPass = finalScore && parseFloat(finalScore) >= 60;
+        cardHTML += '<div class="pass-fail-buttons">';
+        cardHTML += '<button class="btn-pass ' + (isPass ? 'active' : '') + '" onclick="setPassStatus(' + index + ', true)">✅ LULUS</button>';
+        cardHTML += '<button class="btn-fail ' + (!isPass && finalScore ? 'active' : '') + '" onclick="setPassStatus(' + index + ', false)">❌ TIDAK LULUS</button>';
+        cardHTML += '</div>';
+
+        // Preview skor
+        if (finalScore) {
+          cardHTML += '<div class="score-preview">';
+          cardHTML += '<div class="preview-item">';
+          cardHTML += '<div class="preview-label">Gibon</div>';
+          cardHTML += '<div class="preview-value">' + (p.gibon || 0) + '</div>';
+          cardHTML += '</div>';
+          cardHTML += '<div class="preview-item">';
+          cardHTML += '<div class="preview-label">Poomsae</div>';
+          cardHTML += '<div class="preview-value">' + (p.poomsae || 0) + '</div>';
+          cardHTML += '</div>';
+          cardHTML += '<div class="preview-item">';
+          cardHTML += '<div class="preview-label">Fisik</div>';
+          cardHTML += '<div class="preview-value">' + (p.fisik || 0) + '</div>';
+          cardHTML += '</div>';
+          cardHTML += '<div class="preview-item preview-final">';
+          cardHTML += '<div class="preview-label">Nilai Akhir</div>';
+          cardHTML += '<div class="preview-value">' + finalScore + '</div>';
+          cardHTML += '</div>';
+          cardHTML += '</div>';
+        }
+
+        // Catatan penguji
+        cardHTML += '<div class="catatan-penguji">';
+        cardHTML += '<label>📝 Catatan Penguji</label>';
+        cardHTML += '<textarea placeholder="Masukkan catatan evaluasi..." onchange="updateCatatanPenguji(' + index + ', this.value)">' + p.catatanPenguji + '</textarea>';
+        cardHTML += '</div>';
+
+        // Tombol simpan
+        cardHTML += '<button class="btn-save" onclick="saveScore(' + index + ')">💾 Simpan Penilaian</button>';
+        }
+
+        card.innerHTML = cardHTML;
+        container.appendChild(card);
+      });
+    }
+
+    function exportData() {
+      const data = participants.map(p => ({
+        'No. Ujian': p.no,
+        'Nama': p.nama,
+        'Unit': p.unit,
+        'Kelompok': p.kelompok,
+        'Sabuk': p.sabuk,
+        'Hadir': getAttendanceStatus(p.hadir),
+        'Gibon': p.gibon || '',
+        'Poomsae': p.poomsae || '',
+        'Fisik': p.fisik || '',
+        'Nilai Akhir': calculateFinalScore(p.gibon, p.poomsae, p.fisik) || '',
+        'Status': getPassStatus(calculateFinalScore(p.gibon, p.poomsae, p.fisik)),
+        'Catatan Absensi': p.catatanAbsensi,
+        'Catatan Penguji': p.catatanPenguji
+      }));
+
+      const csv = convertToCSV(data);
+      downloadCSV(csv, 'ukt_penilaian_' + new Date().toISOString().split('T')[0] + '.csv');
+      showNotification('Data penilaian berhasil diekspor!');
+    }
+
+    function convertToCSV(data) {
+      const headers = Object.keys(data[0]);
+      const csvContent = [
+        headers.join(','),
+        ...data.map(row => headers.map(header => `"${row[header]}"`).join(','))
+      ].join('\n');
+      return csvContent;
+    }
+
+    function downloadCSV(csv, filename) {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Event listener untuk pencarian dan filter
+    document.getElementById('searchInput').addEventListener('input', renderParticipants);
+    document.getElementById('groupFilter').addEventListener('change', renderParticipants);
+
+    // Load data saat halaman dimuat
+    loadParticipants();
+    renderParticipants();
+    updateStats();
+  </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem UKT Taekwondo - Taekwondo Bulungan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .main-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .main-header h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      color: #10b981;
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .main-header .subtitle {
+      color: #9ca3af;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .main-header .info {
+      color: #10b981;
+      font-weight: 600;
+      font-size: 1.1em;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .app-card {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .app-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      border-color: #10b981;
+    }
+
+    .app-icon {
+      font-size: 4em;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .app-title {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .app-description {
+      color: #9ca3af;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .app-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .app-features li {
+      color: #e5e7eb;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    .app-features li:before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .btn-launch {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-launch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+    }
+
+    .stats-overview {
+      background: rgba(45, 45, 45, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .stats-overview h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #10b981;
+      font-size: 1.8em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #10b981;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #9ca3af;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      color: #9ca3af;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .main-header h1 {
+        font-size: 2em;
+      }
+      
+      .app-card {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-header">
+      <h1>🥋 UKT Taekwondo</h1>
+      <div class="subtitle">Sistem Penilaian Ujian Kenaikan Tingkat</div>
+      <div class="info">Taekwondo Bulungan - powered by reytech</div>
+    </div>
+
+    <div class="stats-overview">
+      <h2>📊 Statistik Peserta</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="statTotal">12</div>
+          <div class="stat-label">Total Peserta</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✓</div>
+          <div class="stat-value" id="statHadir">0</div>
+          <div class="stat-label">Hadir</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="statLulus">0</div>
+          <div class="stat-label">Lulus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value" id="statRataRata">0</div>
+          <div class="stat-label">Rata-rata</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apps-grid">
+      <div class="app-card" onclick="openAbsensiApp()">
+        <span class="app-icon">✓</span>
+        <div class="app-title">Sistem Absensi</div>
+        <div class="app-description">
+          Kelola kehadiran peserta ujian dengan mudah dan efisien
+        </div>
+        <ul class="app-features">
+          <li>Pencatatan kehadiran peserta</li>
+          <li>Status hadir/tidak hadir</li>
+          <li>Catatan khusus absensi</li>
+          <li>Export data kehadiran</li>
+        </ul>
+        <button class="btn-launch">Buka Aplikasi Absensi</button>
+      </div>
+
+      <div class="app-card" onclick="openPengujiApp()">
+        <span class="app-icon">📝</span>
+        <div class="app-title">Sistem Penilaian Penguji</div>
+        <div class="app-description">
+          Sistem penilaian lengkap untuk penguji dengan berbagai aspek evaluasi
+        </div>
+        <ul class="app-features">
+          <li>Penilaian Gibon (0-100)</li>
+          <li>Penilaian Poomsae (0-100)</li>
+          <li>Penilaian Fisik (0-100)</li>
+          <li>Catatan evaluasi penguji</li>
+          <li>Kalkulasi nilai akhir</li>
+          <li>Export hasil penilaian</li>
+        </ul>
+        <button class="btn-launch">Buka Aplikasi Penguji</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2024 Sistem UKT Taekwondo - Taekwondo Bulungan</p>
+      <p>Klik aplikasi yang ingin digunakan untuk mulai</p>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script>
+    // Load data peserta dari database
+    function loadParticipants() {
+      return loadParticipantsFromStorage();
+    }
+
+    // Simpan data peserta ke database
+    function saveParticipants(participants) {
+      saveParticipantsToStorage(participants);
+    }
+
+    // Setup real-time sync untuk statistik
+    window.uktDatabase.addListener((data) => {
+      updateStats();
+    });
+
+    // Update statistik
+    function updateStats() {
+      const participants = loadParticipants();
+      
+      const hadir = participants.filter(p => p.hadir === true).length;
+      const lulus = participants.filter(p => {
+        const gibon = p.gibon;
+        const poomsae = p.poomsae;
+        const fisik = p.fisik;
+        if (gibon === null || poomsae === null || fisik === null) return false;
+        const finalScore = (parseFloat(gibon) + parseFloat(poomsae) + parseFloat(fisik)) / 3;
+        return finalScore >= 60;
+      }).length;
+
+      const scores = participants
+        .map(p => {
+          const gibon = p.gibon;
+          const poomsae = p.poomsae;
+          const fisik = p.fisik;
+          if (gibon === null || poomsae === null || fisik === null) return null;
+          return (parseFloat(gibon) + parseFloat(poomsae) + parseFloat(fisik)) / 3;
+        })
+        .filter(s => s !== null);
+      
+      const rataRata = scores.length > 0 
+        ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2)
+        : 0;
+
+      document.getElementById('statTotal').textContent = participants.length;
+      document.getElementById('statHadir').textContent = hadir;
+      document.getElementById('statLulus').textContent = lulus;
+      document.getElementById('statRataRata').textContent = rataRata;
+    }
+
+    // Buka aplikasi absensi
+    function openAbsensiApp() {
+      window.open('absensi.html', '_blank');
+    }
+
+    // Buka aplikasi penguji
+    function openPengujiApp() {
+      window.open('penguji.html', '_blank');
+    }
+
+    // Update statistik saat halaman dimuat
+    updateStats();
+
+    // Update statistik setiap 5 detik
+    setInterval(updateStats, 5000);
+  </script>
+</body>
+</html>
